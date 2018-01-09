@@ -2,3 +2,5 @@
 
 It does [`ostree_sysroot_deploy_tree`](https://github.com/ostreedev/ostree/blob/d76840d0c1e6e23ab54cee7a5142671e2cc4fae2/src/libostree/ostree-sysroot-deploy.c#L2284-L2298) and then [`ostree_sysroot_simple_write_deployment`](https://github.com/ostreedev/ostree/blob/d76840d0c1e6e23ab54cee7a5142671e2cc4fae2/src/libostree/ostree-sysroot.c#L1479-L1511).  `--retain-rollback` looks interesting.  Perhaps we could add `--overwrite-rollback` instead?
 
+`ostree_sysroot_deploy_tree` uses `checkout_deployment_tree` to check out the tree onto disk and then `merge_configuration` to do the 3 way merge of `/etc`. `checkout_deployment_tree` uses [`ostree_repo_checkout_at`](https://github.com/ostreedev/ostree/blob/1222c2271b6a552054dcccf51199ed3314f9c66b/src/libostree/ostree-repo-checkout.c#L1132-L1153) to do the actual checkout.
+
