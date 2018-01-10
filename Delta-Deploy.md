@@ -7,3 +7,5 @@ It does [`ostree_sysroot_deploy_tree`](https://github.com/ostreedev/ostree/blob/
 `ostree_sysroot_deploy_tree` uses `checkout_deployment_tree` to check out the tree onto disk and then `merge_configuration` to do the 3 way merge of `/etc`. `checkout_deployment_tree` uses [`ostree_repo_checkout_at`](https://github.com/ostreedev/ostree/blob/1222c2271b6a552054dcccf51199ed3314f9c66b/src/libostree/ostree-repo-checkout.c#L1132-L1153) to do the actual checkout.
 
 [`checkout_tree_at`](https://github.com/ostreedev/ostree/blob/1222c2271b6a552054dcccf51199ed3314f9c66b/src/libostree/ostree-repo-checkout.c#L747-L772) is the function we want to change.
+
+`checkout_tree_at_recurse` checks out a directory.  It can be modified to take a second checksum - that of the previous directory.  This can be a new overwrite_mode: `OSTREE_REPO_CHECKOUT_OVERWRITE_REPLACE`.
