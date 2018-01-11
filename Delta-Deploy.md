@@ -11,3 +11,21 @@ It does [`ostree_sysroot_deploy_tree`](https://github.com/ostreedev/ostree/blob/
 `checkout_tree_at_recurse` checks out a directory.  It can be modified to take a second checksum - that of the previous directory.  This can be a new overwrite_mode: `OSTREE_REPO_CHECKOUT_OVERWRITE_REPLACE`.
 
 Here's a PR with the ability to update a checkout: https://github.com/ostreedev/ostree/pull/1408 now to make the deploy changes.
+
+Before a deploy ostree admin deploy calls:
+
+    if (!ostree_sysroot_prepare_cleanup (sysroot, cancellable, error))
+      return glnx_prefix_error (error, "Performing initial cleanup");
+
+Which in turn calls:
+
+    /* As the bootloader configuration changes, we will have leftover deployments
+     * on disk.  This function deletes all deployments which aren't actively
+     * referenced.
+     */
+    static gboolean
+    cleanup_old_deployments (OstreeSysroot       *self,
+                             GCancellable        *cancellable,
+                             GError             **error)
+
+Sounds like we want this function to give us an old deployment to modify rather than deleting it.
