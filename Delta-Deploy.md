@@ -9,3 +9,5 @@ It does [`ostree_sysroot_deploy_tree`](https://github.com/ostreedev/ostree/blob/
 [`checkout_tree_at`](https://github.com/ostreedev/ostree/blob/1222c2271b6a552054dcccf51199ed3314f9c66b/src/libostree/ostree-repo-checkout.c#L747-L772) is the function we want to change.
 
 `checkout_tree_at_recurse` checks out a directory.  It can be modified to take a second checksum - that of the previous directory.  This can be a new overwrite_mode: `OSTREE_REPO_CHECKOUT_OVERWRITE_REPLACE`.
+
+Here's a PR with the ability to update a checkout: https://github.com/ostreedev/ostree/pull/1408 now to make the deploy changes.
